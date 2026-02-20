@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บุคลากร | วิทยาลัยเทคนิคนครศรีธรรมราช</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ธีมสี ฟ้า ชมพู ขาว พาสเทล */
+        :root {
+            --primary-grad: linear-gradient(135deg, #a1c4fd 0%, #ffc0cb 100%);
+            --accent-color: #ffb6c1;
+            --accent-gold: #ff9eb5;
+            --text-main: #6c757d;
+            --text-dark: #4a4a4a;
+            --nav-dark: #8fb8ed;
+            --bg-light: #fdfdfd;
+        }
+
+        body { font-family: 'Kanit', sans-serif; color: var(--text-dark); background-color: var(--bg-light); scroll-behavior: smooth;}
+        
+        .navbar { transition: all 0.4s ease; padding: 20px 0; background-color: var(--nav-dark); }
+        .navbar.scrolled { padding: 12px 0; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .navbar-brand { font-weight: 700; font-size: 1.5rem; color: white !important; }
+        .nav-link { color: white !important; transition: 0.3s; }
+        .nav-link:hover { color: #fff0f5 !important; transform: translateY(-2px); }
+
+        .exec-card {
+            background: white; border-radius: 24px; padding: 30px 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative; z-index: 1; overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05); text-align: center; height: 100%;
+        }
+        .exec-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-grad); opacity: 0; transition: 0.4s; z-index: -1;
+        }
+        .exec-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(161, 196, 253, 0.3); }
+        .exec-card:hover h4, .exec-card:hover h5, .exec-card:hover p { color: white !important; }
+        .exec-card:hover::before { opacity: 1; }
+        
+        .profile-icon {
+            font-size: 3.5rem; color: var(--nav-dark); margin-bottom: 15px; transition: 0.5s;
+        }
+        .exec-card:hover .profile-icon { color: white; transform: scale(1.1); }
+
+        .main-footer { background: var(--nav-dark); border-top: 5px solid var(--accent-gold); margin-top: 0; }
+        .footer-link { color: rgba(255, 255, 255, 0.8); text-decoration: none; transition: 0.3s; display: block; margin-bottom: 12px; }
+        .footer-link:hover { color: white; padding-left: 8px; }
+        .badge.bg-primary { background-color: var(--accent-color) !important; color: white; }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100 mt-5">
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>TNK</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-bold">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">หน้าหลัก</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="Leadership.html">ผู้บริหาร</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="personnel.html">บุคลากร</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="Fieldofstudy.html">สาขาที่เปิดสอน</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="personnel" class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <span class="badge rounded-pill bg-primary px-3 py-2 mb-3 shadow-sm">Our Staff</span>
+            <h2 class="display-5 fw-bold text-dark">ข้อมูลบุคลากร</h2>
+            <div class="mx-auto mt-2 mb-3" style="width: 60px; height: 4px; background: var(--accent-gold); border-radius: 2px;"></div>
+            <p class="text-muted">คณะครูอาจารย์และเจ้าหน้าที่สายสนับสนุน (อ้างอิงข้อมูลจริงจากระบบ RMS วิทยาลัย)</p>
+        </div>
+
+        <h4 class="mb-4 text-center" style="color: var(--nav-dark);" data-aos="fade-right">หัวหน้าแผนกวิชา</h4>
+        <div class="row g-4 justify-content-center mb-5">
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon"></i>
+                    <h5 class="fw-bold fs-6">นายสุวิทย์ ใจเพียร</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างยนต์</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="150">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon" style="color: var(--accent-gold);"></i>
+                    <h5 class="fw-bold fs-6">นายเสฏฐวุฒิ สุดคิด</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างกลโรงงาน</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon"></i>
+                    <h5 class="fw-bold fs-6">นายอนุชิต รอดตัว</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างไฟฟ้ากำลัง</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="250">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon" style="color: var(--accent-gold);"></i>
+                    <h5 class="fw-bold fs-6">นายอติชาต ทองมะลิ</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างอิเล็กทรอนิกส์</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon"></i>
+                    <h5 class="fw-bold fs-6">นายสุเชษฐ์ อาจสมโภชน์</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างก่อสร้าง</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="350">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon" style="color: var(--accent-gold);"></i>
+                    <h5 class="fw-bold fs-6">นายทนงค์ศักดิ์ คงศรีลังก์</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาเทคโนโลยีสารสนเทศ</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon"></i>
+                    <h5 class="fw-bold fs-6">นายทวี พันธ์มาศ</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาช่างเชื่อมโลหะ</p>
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="450">
+                <div class="exec-card">
+                    <i class="fas fa-user-tie profile-icon" style="color: var(--accent-gold);"></i>
+                    <h5 class="fw-bold fs-6">นางเสาวมาตริ์ รัตนา</h5>
+                    <p class="text-muted small mb-0">หัวหน้าแผนกวิชาสามัญ</p>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mb-4 text-center" style="color: var(--accent-gold);" data-aos="fade-right">เจ้าหน้าที่สายสนับสนุน</h4>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                <div class="exec-card">
+                    <i class="fas fa-user profile-icon" style="color: var(--accent-gold);"></i>
+                    <h5 class="fw-bold fs-6">นางสาวกชพร วณิชมาศ</h5>
+                    <p class="text-muted small mb-0">เจ้าหน้าที่งานพัฒนาหลักสูตรฯ</p>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                <div class="exec-card">
+                    <i class="fas fa-user profile-icon" style="color: var(--nav-dark);"></i>
+                    <h5 class="fw-bold fs-6">นางสาวปรางทิพย์ ใจห้าว</h5>
+                    <p class="text-muted small mb-0">เจ้าหน้าที่งานพัฒนาหลักสูตรฯ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer pt-5 text-white">
+        <div class="py-4 border-top border-white border-opacity-10">
+            <div class="container text-center">
+                <p class="small mb-0 opacity-75">© 2026 Nakhon Si Thammarat Technical College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) { nav.classList.add('scrolled'); } 
+            else { nav.classList.remove('scrolled'); }
+        });
+    </script>
+</body>
+</html>

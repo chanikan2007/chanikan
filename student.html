@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิทยาลัยเทคนิคนครศรีธรรมราช | Nakhon Si Thammarat Technical College</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --primary-grad: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-color: #00d2ff;
+            --accent-gold: #c5a059;
+            --text-main: #6c757d;
+            --text-dark: #333333;
+            --nav-dark: #0D1A63;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            color: var(--text-dark);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navbar Style --- */
+        .navbar {
+            transition: all 0.4s ease;
+            padding: 20px 0;
+            background-color: var(--nav-dark);
+        }
+
+        .navbar.scrolled {
+            padding: 12px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+
+        /* --- Executive Card --- */
+        .exec-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 20px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .exec-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-grad);
+            opacity: 0;
+            transition: 0.4s;
+            z-index: -1;
+        }
+
+        .exec-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(118, 75, 162, 0.2);
+        }
+
+        .exec-card:hover h4,
+        .exec-card:hover p,
+        .exec-card:hover .social-icon-btn {
+            color: white !important;
+        }
+
+        .exec-card:hover::before {
+            opacity: 1;
+        }
+
+        .profile-frame img {
+            width: 140px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            border: 4px solid #fff;
+            margin-bottom: 20px;
+            transition: 0.5s;
+        }
+
+        .exec-card:hover .profile-frame img {
+            border-radius: 50%;
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .text-gold {
+            color: var(--accent-gold) !important;
+        }
+
+        .social-icon-btn {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            color: var(--text-main);
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        /* --- Footer --- */
+        .main-footer {
+            background: var(--nav-dark);
+            position: relative;
+            border-top: 5px solid var(--accent-gold);
+            /* ลบ margin-top อัตโนมัติเพื่อให้ Flexbox ดันได้สุด */
+            margin-top: 0;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            transition: 0.3s;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-color);
+            padding-left: 8px;
+        }
+
+        .black-ribbon {
+            position: fixed;
+            z-index: 9999;
+            width: 80px;
+            pointer-events: none;
+        }
+
+        .stick-top {
+            top: 0;
+        }
+
+        .stick-right {
+            right: 0;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column min-vh-100 mt-5">
+
+    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-graduation-cap me-2"></i>TNK</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto fw-bold">
+                    <li class="nav-item"><a class="nav-link px-3" href="index.html">หน้าหลัก</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="Leadership.html">ผู้บริหาร</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="personnel.html">บุคลากร</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="Fieldofstudy.html">สาขาที่เปิดสอน</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<section id="student-stats-full" class="container py-5 mt-5" data-aos="fade-up">
+    <div class="text-center mb-5">
+        <h6 class="text-uppercase fw-bold text-primary" style="letter-spacing: 2px;">Enrollment Dashboard 2025</h6>
+        <h2 class="display-5 fw-bold">สถิติจำนวนนักเรียน นักศึกษาแยกตามสาขาวิชา</h2>
+        <p class="text-muted">ข้อมูลปีการศึกษา 2568 (อัปเดตล่าสุด: 21 ตุลาคม 2568)</p>
+        <div class="d-flex justify-content-center mt-2">
+            <span style="width: 80px; height: 4px; background: linear-gradient(90deg, #007bff, #00d4ff); border-radius: 10px;"></span>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-lg rounded-4 overflow-hidden" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px);">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="text-white" style="background: #1a1c1e;">
+                    <tr class="text-center">
+                        <th class="py-4 ps-4 text-start">สาขาวิชา / แผนกงาน</th>
+                        <th class="py-4">ระดับ ปวช.</th>
+                        <th class="py-4">ระดับ ปวส.</th>
+                        <th class="py-4">รวม (คน)</th>
+                        <th class="py-4 pe-4">สีประจำช่าง</th>
+                    </tr>
+                </thead>
+                <tbody class="text-center">
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(220, 53, 69, 0.1); color: #dc3545;">
+                                    <i class="fas fa-car"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">แผนกวิชาช่างยนต์</span><small class="text-muted">ยานยนต์ไฟฟ้า / ตัวถัง</small></div>
+                            </div>
+                        </td>
+                        <td>462</td><td>185</td>
+                        <td><span class="badge rounded-pill bg-danger px-3 py-2">647</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #dc3545; border-radius: 50%; margin: auto; box-shadow: 0 0 10px rgba(220,53,69,0.5);"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(255, 193, 7, 0.1); color: #ffc107;">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">ช่างกลโรงงาน</span><small class="text-muted">เทคนิคการผลิต / เครื่องมือกล</small></div>
+                            </div>
+                        </td>
+                        <td>166</td><td>134</td>
+                        <td><span class="badge rounded-pill bg-warning text-dark px-3 py-2">300</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #ffc107; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(253, 126, 20, 0.1); color: #fd7e14;">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">ช่างไฟฟ้ากำลัง</span><small class="text-muted">ไฟฟ้ากำลัง / การควบคุม</small></div>
+                            </div>
+                        </td>
+                        <td>352</td><td>398</td>
+                        <td><span class="badge rounded-pill px-3 py-2" style="background: #fd7e14;">750</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #fd7e14; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(13, 202, 240, 0.1); color: #0dcaf0;">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">อิเล็กทรอนิกส์</span><small class="text-muted">อุตสาหกรรม / การแพทย์</small></div>
+                            </div>
+                        </td>
+                        <td>100</td><td>54</td>
+                        <td><span class="badge rounded-pill bg-info text-white px-3 py-2">154</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #0dcaf0; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(73, 80, 87, 0.1); color: #495057;">
+                                    <i class="fas fa-hammer"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">ช่างก่อสร้าง</span><small class="text-muted">เทคนิคสถาปัตยกรรม</small></div>
+                            </div>
+                        </td>
+                        <td>123</td><td>68</td>
+                        <td><span class="badge rounded-pill px-3 py-2" style="background: #495057;">191</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #495057; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3 border" style="width: 40px; height: 40px; background: #f8f9fa; color: #adb5bd;">
+                                    <i class="fas fa-hard-hat"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">ช่างโยธา</span><small class="text-muted">งานสำรวจ / โครงสร้าง</small></div>
+                            </div>
+                        </td>
+                        <td>90</td><td>200</td>
+                        <td><span class="badge rounded-pill border text-dark px-3 py-2" style="background: #ffffff;">290</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #ffffff; border: 1px solid #ddd; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(139, 69, 19, 0.1); color: #8b4513;">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">เมคคาทรอนิกส์</span><small class="text-muted">หุ่นยนต์ / ระบบอัตโนมัติ</small></div>
+                            </div>
+                        </td>
+                        <td>77</td><td>25</td>
+                        <td><span class="badge rounded-pill px-3 py-2" style="background: #8b4513;">102</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #8b4513; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                    <tr>
+                        <td class="ps-4 py-3 text-start">
+                            <div class="d-flex align-items-center">
+                                <div class="icon-sm me-3 d-flex align-items-center justify-content-center rounded-3" style="width: 40px; height: 40px; background: rgba(232, 62, 140, 0.1); color: #e83e8c;">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                                <div><span class="fw-bold d-block">เทคโนโลยีสารสนเทศ</span><small class="text-muted">ไอที / ซอฟต์แวร์</small></div>
+                            </div>
+                        </td>
+                        <td>115</td><td>87</td>
+                        <td><span class="badge rounded-pill px-3 py-2" style="background: #e83e8c;">202</span></td>
+                        <td class="pe-4"><div style="width: 15px; height: 15px; background: #e83e8c; border-radius: 50%; margin: auto;"></div></td>
+                    </tr>
+                </tbody>
+                <tfoot class="bg-light">
+                    <tr class="fw-bold" style="font-size: 1.1rem;">
+                        <td class="ps-4 py-4 text-start">รวมยอดสุทธิทั้งวิทยาลัย</td>
+                        <td>1,485</td>
+                        <td>1,151</td>
+                        <td class="text-primary fw-bolder">2,636</td>
+                        <td class="pe-4">คน</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</section>
+
+    <footer class="main-footer pt-5 text-white">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-graduation-cap me-2"></i> TNK CONNECT</h4>
+                    <p class="opacity-75">วิทยาลัยเทคนิคนครศรีธรรมราช
+                        มุ่งมั่นจัดการศึกษาอาชีวศึกษาเพื่อผลิตและพัฒนากำลังคนให้มีคุณภาพได้มาตรฐานสากล</p>
+                    <div class="d-flex gap-2 mt-4">
+                        <a href="https://www.facebook.com/PRTNK62/" class="footer-social-link"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="footer-social-link"><i class="fab fa-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <h5 class="footer-section-title">ลิงก์ภายใน</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="footer-link">ระบบ RMS</a></li>
+                        <li><a href="#" class="footer-link">หลักสูตรที่เปิดสอน</a></li>
+                        <li><a href="#" class="footer-link">ตารางเรียน/ตารางสอบ</a></li>
+                        <li><a href="#" class="footer-link">ดาวน์โหลดแบบฟอร์ม</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <h5 class="footer-section-title">ติดต่อเรา</h5>
+                    <p class="small opacity-75 mb-2">
+                        <i class="fas fa-map-marker-alt me-2 text-gold"></i> 263 ถนนราชดำเนิน ต.ท่าวัง อ.เมือง
+                        จ.นครศรีธรรมราช 80000
+                    </p>
+                    <p class="small opacity-75 mb-2">
+                        <i class="fas fa-phone me-2 text-gold"></i> 075-341-111
+                    </p>
+                    <p class="small opacity-75">
+                        <i class="fas fa-envelope me-2 text-gold"></i> admin@tnk.ac.th
+                    </p>
+                </div>
+
+                <div class="col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <h5 class="footer-section-title">ที่ตั้งวิทยาลัย</h5>
+                    <div class="rounded-3 overflow-hidden shadow-sm" style="height: 150px;">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.0123456789!2d99.96!3d8.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOMKwMjUnNDguMCJOIDk5wrA1NycyNC4wIkU!5e0!3m2!1sth!2sth!4v1620000000000!5m2!1sth!2sth"
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-4 border-top border-white border-opacity-10">
+            <div class="container text-center">
+                <p class="small mb-0 opacity-50">&copy; 2026 Nakhon Si Thammarat Technical College. All Rights
+                    Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>
